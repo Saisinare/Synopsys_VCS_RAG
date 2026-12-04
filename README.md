@@ -9,28 +9,23 @@ Offline, local RAG system on VCS docs: ask anything about the EDA simulation too
 ## Setup
 
 ```powershell
-# ── Prerequisites ────────────────────────── Python 3.10+ · Git · Ollama ──
+                                                                                # 0 ▸ Prerequisites Python 3.10+ · Git · Ollama
 
-# ── 1 ▸ Get the code ───────────────────────────────────── clone + enter ──
-git clone https://github.com/Saisinare/Synopsys_VCS_RAG.git
-cd Synopsys_VCS_RAG
+git clone https://github.com/Saisinare/Synopsys_VCS_RAG.git                     # 1 ▸ Get the code  clone
+cd Synopsys_VCS_RAG                                                             #                   enter folder
 
-# ── 2 ▸ Local models ───────────────────────────── answer LLM + embedder ──
-ollama pull qwen3.5:4b
-ollama pull qwen3-embedding:0.6b
+ollama pull qwen3.5:4b                                                          # 2 ▸ Local models  answer LLM
+ollama pull qwen3-embedding:0.6b                                                #                   embedder
 
-# ── 3 ▸ Python env ───────────────────────────────── venv + dependencies ──
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+python -m venv .venv                                                            # 3 ▸ Python env    virtualenv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt                   #                   dependencies
 
-# ── 4 ▸ Configure ────────────────────────────── default: Verilator docs ──
-Copy-Item .env.example .env
-#    VCS: put your licensed manuals in docs/, then in .env set
-#         VCS_DOCS_DIR=./docs   TOOL_NAME=Synopsys VCS
+Copy-Item .env.example .env                                                     # 4 ▸ Configure     default: Verilator docs
+                                                                                #     VCS → licensed manuals in docs/, then in .env:
+                                                                                #           VCS_DOCS_DIR=./docs  TOOL_NAME=Synopsys VCS
 
-# ── 5 ▸ Ask ──────────────────────────────────────────── local · offline ──
-.\.venv\Scripts\python.exe rag.py                                               # interactive
-.\.venv\Scripts\python.exe rag.py --show-chunks "How do I dump FST waveforms?"  # show sources
+.\.venv\Scripts\python.exe rag.py                                               # 5 ▸ Ask           interactive
+.\.venv\Scripts\python.exe rag.py --show-chunks "How do I dump FST waveforms?"  #                   one question + sources
 ```
 
 ## Test results
