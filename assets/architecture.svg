@@ -1,79 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 330" width="1150" height="330" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 340" width="1150" height="340" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif">
   <title>Synopsys VCS RAG architecture</title>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M1 1L9 5L1 9z" fill="#9ca3af"/>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9z" fill="#6e7681"/>
     </marker>
     <style>
-      .box   { fill: #1f2937; stroke: #4b5563; stroke-width: 1; }
-      .store { fill: #1e1b4b; stroke: #6366f1; stroke-width: 1; }
-      .core  { fill: #052e2b; stroke: #10b981; stroke-width: 1; }
-      .title { font-size: 15px; font-weight: 600; fill: #f9fafb; text-anchor: middle; }
-      .sub   { font-size: 12px; fill: #9ca3af; text-anchor: middle; }
-      .lane  { font-size: 12px; font-weight: 600; fill: #9ca3af; letter-spacing: 1px; }
-      .line  { stroke: #9ca3af; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+      .card  { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+      .key   { fill: #161b22; stroke: #3fb950; stroke-width: 1.2; }
+      .title { font-size: 15px; font-weight: 600; fill: #e6edf3; text-anchor: middle; }
+      .sub   { font-size: 12px; fill: #8b949e; text-anchor: middle; }
+      .lane  { font-size: 11px; font-weight: 600; fill: #8b949e; letter-spacing: 1.5px; }
+      .line  { stroke: #6e7681; stroke-width: 1.2; fill: none; marker-end: url(#arrow); }
     </style>
   </defs>
 
-  <rect x="0" y="0" width="1150" height="330" rx="14" fill="#0d1117"/>
+  <rect width="1150" height="340" rx="12" fill="#0d1117"/>
 
-  <!-- lane labels -->
-  <text class="lane" x="40" y="26">INDEXING · once</text>
-  <text class="lane" x="40" y="238">QUERY · every question</text>
+  <text class="lane" x="40" y="30">INDEXING · ONCE</text>
+  <text class="lane" x="40" y="242">QUERY · EVERY QUESTION</text>
 
-  <!-- indexing row -->
-  <rect class="box" x="40" y="40" width="150" height="60" rx="8"/>
-  <text class="title" x="115" y="66">VCS docs</text>
-  <text class="sub" x="115" y="86">PDF · HTML · RST</text>
+  <!-- connectors -->
+  <line class="line" x1="190" y1="72" x2="217" y2="72"/>
+  <line class="line" x1="370" y1="72" x2="397" y2="72"/>
+  <line class="line" x1="485" y1="102" x2="485" y2="139"/>
+  <path class="line" d="M295 42 V20 H685 V139"/>
+  <line class="line" x1="190" y1="282" x2="217" y2="282"/>
+  <line class="line" x1="370" y1="282" x2="397" y2="282"/>
+  <line class="line" x1="485" y1="202" x2="485" y2="249"/>
+  <line class="line" x1="685" y1="202" x2="685" y2="249"/>
+  <line class="line" x1="770" y1="282" x2="797" y2="282"/>
+  <line class="line" x1="960" y1="282" x2="987" y2="282"/>
 
-  <rect class="box" x="220" y="40" width="150" height="60" rx="8"/>
-  <text class="title" x="295" y="66">Chunking</text>
-  <text class="sub" x="295" y="86">page · section · option</text>
+  <!-- indexing -->
+  <rect class="card" x="40" y="42" width="150" height="60" rx="8"/>
+  <text class="title" x="115" y="68">VCS docs</text>
+  <text class="sub" x="115" y="88">PDF · HTML · RST</text>
 
-  <rect class="box" x="400" y="40" width="170" height="60" rx="8"/>
-  <text class="title" x="485" y="66">Embedding</text>
-  <text class="sub" x="485" y="86">qwen3-embedding:0.6b</text>
+  <rect class="card" x="220" y="42" width="150" height="60" rx="8"/>
+  <text class="title" x="295" y="68">Chunking</text>
+  <text class="sub" x="295" y="88">page · section · option</text>
 
-  <line class="line" x1="190" y1="70" x2="217" y2="70"/>
-  <line class="line" x1="370" y1="70" x2="397" y2="70"/>
+  <rect class="card" x="400" y="42" width="170" height="60" rx="8"/>
+  <text class="title" x="485" y="68">Embedding</text>
+  <text class="sub" x="485" y="88">qwen3-embedding:0.6b</text>
 
-  <!-- indexes -->
-  <rect class="store" x="400" y="140" width="170" height="60" rx="8"/>
-  <text class="title" x="485" y="166">Vector index</text>
-  <text class="sub" x="485" y="186">cosine · 1024-d</text>
+  <rect class="card" x="400" y="142" width="170" height="60" rx="8"/>
+  <text class="title" x="485" y="168">Vector index</text>
+  <text class="sub" x="485" y="188">cosine · 1024-d</text>
 
-  <rect class="store" x="600" y="140" width="170" height="60" rx="8"/>
-  <text class="title" x="685" y="166">BM25 index</text>
-  <text class="sub" x="685" y="186">option-aware keywords</text>
+  <rect class="card" x="600" y="142" width="170" height="60" rx="8"/>
+  <text class="title" x="685" y="168">BM25 index</text>
+  <text class="sub" x="685" y="188">option-aware tokens</text>
 
-  <line class="line" x1="485" y1="100" x2="485" y2="137"/>
-  <path class="line" d="M295 40 V16 H685 V137"/>
+  <!-- query -->
+  <rect class="card" x="40" y="252" width="150" height="60" rx="8"/>
+  <text class="title" x="115" y="278">Question</text>
+  <text class="sub" x="115" y="298">natural language</text>
 
-  <!-- query row -->
-  <rect class="box" x="40" y="250" width="150" height="60" rx="8"/>
-  <text class="title" x="115" y="276">Question</text>
-  <text class="sub" x="115" y="296">user asks in English</text>
+  <rect class="card" x="220" y="252" width="150" height="60" rx="8"/>
+  <text class="title" x="295" y="278">Multi-query</text>
+  <text class="sub" x="295" y="298">+3 LLM rewrites</text>
 
-  <rect class="box" x="220" y="250" width="150" height="60" rx="8"/>
-  <text class="title" x="295" y="276">Multi-query</text>
-  <text class="sub" x="295" y="296">LLM adds 3 searches</text>
+  <rect class="key" x="400" y="252" width="370" height="60" rx="8"/>
+  <text class="title" x="585" y="278">Hybrid search</text>
+  <text class="sub" x="585" y="298">vector + BM25 → RRF → top-5 chunks</text>
 
-  <rect class="core" x="400" y="250" width="370" height="60" rx="8"/>
-  <text class="title" x="585" y="276">Hybrid search</text>
-  <text class="sub" x="585" y="296">vector + BM25 → RRF fusion → top-5 chunks</text>
+  <rect class="card" x="800" y="252" width="160" height="60" rx="8"/>
+  <text class="title" x="880" y="278">Local LLM</text>
+  <text class="sub" x="880" y="298">qwen3.5:4b · Ollama</text>
 
-  <rect class="box" x="800" y="250" width="160" height="60" rx="8"/>
-  <text class="title" x="880" y="276">Local LLM</text>
-  <text class="sub" x="880" y="296">qwen3.5:4b · Ollama</text>
-
-  <rect class="box" x="990" y="250" width="120" height="60" rx="8"/>
-  <text class="title" x="1050" y="276">Answer</text>
-  <text class="sub" x="1050" y="296">+ citations</text>
-
-  <line class="line" x1="190" y1="280" x2="217" y2="280"/>
-  <line class="line" x1="370" y1="280" x2="397" y2="280"/>
-  <line class="line" x1="770" y1="280" x2="797" y2="280"/>
-  <line class="line" x1="960" y1="280" x2="987" y2="280"/>
-  <line class="line" x1="485" y1="200" x2="485" y2="247"/>
-  <line class="line" x1="685" y1="200" x2="685" y2="247"/>
+  <rect class="card" x="990" y="252" width="120" height="60" rx="8"/>
+  <text class="title" x="1050" y="278">Answer</text>
+  <text class="sub" x="1050" y="298">+ citations</text>
 </svg>
