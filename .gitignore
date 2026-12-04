@@ -1,0 +1,21 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Local settings
+.env
+
+# Embedding caches: large, rebuilt automatically, and contain the docs' text
+embeddings_cache_*.json
+
+# Proprietary Synopsys VCS manuals must never be committed: only the placeholder README is tracked
+docs/*
+!docs/README.md
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
