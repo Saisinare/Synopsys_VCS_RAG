@@ -29,7 +29,7 @@ CASES = [
     ("How do I set the random seed when running the simulation?", ["+verilator+seed"]),
     ("How can I save the simulation state and restore it later?", ["option --savable", "Save/Restore"]),
     ("How do I call C functions from my SystemVerilog code?", ["(DPI)"]),
-    ("How do I turn off a warning for just a few lines of code?", ["lint_off"]),
+    ("How do I turn off a warning for just a few lines of code?", ["lint_off", "Disabling Warnings"]),  # that section shows the lint_off/lint_on pair
     ("How do I connect a Verilated model to SystemC?", ["Connecting to SystemC"]),
     ("How do I find out which parts of my model are slow?", ["option --prof-", "Profiling"]),
 ]

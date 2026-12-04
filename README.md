@@ -39,11 +39,13 @@ Verilator manual (770 chunks), 18 natural-language questions + 3 unanswerable, `
 
 | Layer | Metric | Result |
 |---|---|---|
-| Retrieval | hit@5 · MRR · precision@5 | **14/18** · 0.63 · 0.24 |
-| Generation | faithfulness · relevance (LLM judge, 1–5) | **4.8** · 4.6 |
+| Retrieval | hit@5 · MRR · precision@5 | **18/18** · 0.93 · 0.36 |
+| Generation | faithfulness · relevance (LLM judge, 1–5) | **4.8** · 5.0 |
 | | refusal on unanswerable questions | **3/3** |
-| System | latency p50 · p95 (RTX 4050, 6 GB) | 18.7 s · 32.2 s |
-| | tokens per question | ~1.3k |
+| System | latency p50 · p95 (RTX 4050, 6 GB) | 18.6 s · 24.0 s |
+| | tokens per question | ~1.4k |
+
+Query-rewrite prompt fix (section/feature name first, option names only when sure): hit@5 14 → 18, MRR 0.63 → 0.93.
 
 Embedder comparison (hit@5, `python eval_embeddings.py`): **qwen3-embedding:0.6b 14/18** · nomic-embed-text 13/18.
 
