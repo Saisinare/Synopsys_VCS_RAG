@@ -4,16 +4,7 @@ Offline, local RAG system on VCS docs: ask anything about the EDA simulation too
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    D["VCS docs<br/>PDF · HTML · RST"] --> C["Chunking<br/>page / section / option"]
-    C --> V["Vector search<br/>qwen3-embedding:0.6b"]
-    C --> K["Keyword search<br/>BM25"]
-    Q["Question<br/>+ multi-query"] --> V & K
-    V & K --> R["Fusion<br/>RRF · top-5"]
-    R --> L["Local LLM<br/>qwen3.5:4b · Ollama"]
-    L --> A["Answer<br/>+ citations"]
-```
+<img src="assets/architecture.svg" alt="Architecture: VCS docs → chunking → embedding/vector index and BM25 index; question → multi-query → hybrid search with RRF → local LLM → answer with citations" width="100%">
 
 ## Setup
 

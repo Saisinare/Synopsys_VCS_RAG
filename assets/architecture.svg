@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 330" width="1150" height="330" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Synopsys VCS RAG architecture</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .box   { fill: #f3f4f6; stroke: #9ca3af; stroke-width: 1; }
+      .store { fill: #eef2ff; stroke: #818cf8; stroke-width: 1; }
+      .core  { fill: #ecfdf5; stroke: #34d399; stroke-width: 1; }
+      .title { font-size: 15px; font-weight: 600; fill: #111827; text-anchor: middle; }
+      .sub   { font-size: 12px; fill: #4b5563; text-anchor: middle; }
+      .lane  { font-size: 12px; font-weight: 600; fill: #6b7280; letter-spacing: 1px; }
+      .line  { stroke: #6b7280; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1150" height="330" rx="14" fill="#ffffff"/>
+
+  <!-- lane labels -->
+  <text class="lane" x="40" y="26">INDEXING · once</text>
+  <text class="lane" x="40" y="238">QUERY · every question</text>
+
+  <!-- indexing row -->
+  <rect class="box" x="40" y="40" width="150" height="60" rx="8"/>
+  <text class="title" x="115" y="66">VCS docs</text>
+  <text class="sub" x="115" y="86">PDF · HTML · RST</text>
+
+  <rect class="box" x="220" y="40" width="150" height="60" rx="8"/>
+  <text class="title" x="295" y="66">Chunking</text>
+  <text class="sub" x="295" y="86">page · section · option</text>
+
+  <rect class="box" x="400" y="40" width="170" height="60" rx="8"/>
+  <text class="title" x="485" y="66">Embedding</text>
+  <text class="sub" x="485" y="86">qwen3-embedding:0.6b</text>
+
+  <line class="line" x1="190" y1="70" x2="217" y2="70"/>
+  <line class="line" x1="370" y1="70" x2="397" y2="70"/>
+
+  <!-- indexes -->
+  <rect class="store" x="400" y="140" width="170" height="60" rx="8"/>
+  <text class="title" x="485" y="166">Vector index</text>
+  <text class="sub" x="485" y="186">cosine · 1024-d</text>
+
+  <rect class="store" x="600" y="140" width="170" height="60" rx="8"/>
+  <text class="title" x="685" y="166">BM25 index</text>
+  <text class="sub" x="685" y="186">option-aware keywords</text>
+
+  <line class="line" x1="485" y1="100" x2="485" y2="137"/>
+  <path class="line" d="M295 40 V16 H685 V137"/>
+
+  <!-- query row -->
+  <rect class="box" x="40" y="250" width="150" height="60" rx="8"/>
+  <text class="title" x="115" y="276">Question</text>
+  <text class="sub" x="115" y="296">user asks in English</text>
+
+  <rect class="box" x="220" y="250" width="150" height="60" rx="8"/>
+  <text class="title" x="295" y="276">Multi-query</text>
+  <text class="sub" x="295" y="296">LLM adds 3 searches</text>
+
+  <rect class="core" x="400" y="250" width="370" height="60" rx="8"/>
+  <text class="title" x="585" y="276">Hybrid search</text>
+  <text class="sub" x="585" y="296">vector + BM25 → RRF fusion → top-5 chunks</text>
+
+  <rect class="box" x="800" y="250" width="160" height="60" rx="8"/>
+  <text class="title" x="880" y="276">Local LLM</text>
+  <text class="sub" x="880" y="296">qwen3.5:4b · Ollama</text>
+
+  <rect class="box" x="990" y="250" width="120" height="60" rx="8"/>
+  <text class="title" x="1050" y="276">Answer</text>
+  <text class="sub" x="1050" y="296">+ citations</text>
+
+  <line class="line" x1="190" y1="280" x2="217" y2="280"/>
+  <line class="line" x1="370" y1="280" x2="397" y2="280"/>
+  <line class="line" x1="770" y1="280" x2="797" y2="280"/>
+  <line class="line" x1="960" y1="280" x2="987" y2="280"/>
+  <line class="line" x1="485" y1="200" x2="485" y2="247"/>
+  <line class="line" x1="685" y1="200" x2="685" y2="247"/>
+</svg>
