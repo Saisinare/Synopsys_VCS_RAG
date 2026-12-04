@@ -6,20 +6,7 @@ Offline, local RAG system on VCS docs: ask anything about the EDA simulation too
 
 ```mermaid
 flowchart LR
-    subgraph Indexing
-        D["Docs<br/>PDF · HTML · RST · MD"] --> C["Chunker<br/>page / heading / option-aware"]
-        C --> E["Embedder<br/>qwen3-embedding:0.6b · 1024-d"]
-        E --> V[("Vector index<br/>cosine")]
-        C --> B[("BM25<br/>option-aware tokens")]
-        C --> H[("BM25<br/>headings")]
-    end
-    subgraph Query
-        Q["Question"] --> X["Multi-query expansion<br/>LLM · T=0"]
-        X --> V & B & H
-        V & B & H --> R["Reciprocal Rank Fusion<br/>k=60 · top-5"]
-        R --> L["LLM · qwen3.5:4b<br/>Ollama · Anthropic Messages API"]
-        L --> A["Answer<br/>+ file/section citations"]
-    end
+    A[VCS docs] --> B[Chunking] --> C[Embeddings + BM25] --> D[Hybrid search + RRF] --> E[Local LLM] --> F[Answer]
 ```
 
 ## Setup
