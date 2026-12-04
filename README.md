@@ -25,7 +25,8 @@ python -m venv .venv
 
 # ── 4 ▸ Configure ────────────────────────────── default: Verilator docs ──
 Copy-Item .env.example .env
-#    VCS: put licensed manuals in docs/ → set VCS_DOCS_DIR=./docs, TOOL_NAME=Synopsys VCS
+#    VCS: put your licensed manuals in docs/, then in .env set
+#         VCS_DOCS_DIR=./docs   TOOL_NAME=Synopsys VCS
 
 # ── 5 ▸ Ask ──────────────────────────────────────────── local · offline ──
 .\.venv\Scripts\python.exe rag.py                                               # interactive
