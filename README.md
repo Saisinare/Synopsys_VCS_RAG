@@ -35,12 +35,17 @@ Copy-Item .env.example .env
 
 ## Test results
 
-Retrieval hit@5 on the Verilator manual (770 chunks):
+Verilator manual (770 chunks), 18 natural-language questions + 3 unanswerable, `python eval_rag.py`:
 
-| Embedding model | 18 natural-language questions |
-|---|---|
-| **qwen3-embedding:0.6b** (default) | **14/18** |
-| nomic-embed-text | 13/18 |
+| Layer | Metric | Result |
+|---|---|---|
+| Retrieval | hit@5 · MRR · precision@5 | **14/18** · 0.63 · 0.24 |
+| Generation | faithfulness · relevance (LLM judge, 1–5) | **4.8** · 4.6 |
+| | refusal on unanswerable questions | **3/3** |
+| System | latency p50 · p95 (RTX 4050, 6 GB) | 18.7 s · 32.2 s |
+| | tokens per question | ~1.3k |
+
+Embedder comparison (hit@5, `python eval_embeddings.py`): **qwen3-embedding:0.6b 14/18** · nomic-embed-text 13/18.
 
 ---
 Not affiliated with Synopsys. VCS manuals are not included; `docs/` is git-ignored. Bundled `docs_verilator/` is from [verilator/verilator](https://github.com/verilator/verilator) (LGPL-3.0 / Artistic-2.0).

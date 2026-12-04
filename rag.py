@@ -427,7 +427,8 @@ def llm_text(prompt, max_tokens, system=None, temperature=None):
         thinking={"type": "disabled"},
         **kwargs,
     )
-    return "".join(block.text for block in message.content if block.type == "text").strip()
+    # Ollama occasionally returns no content blocks at all; treat that as an empty reply
+    return "".join(block.text for block in message.content or [] if block.type == "text").strip()
 
 
 def expand_query(question):
