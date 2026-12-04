@@ -9,23 +9,28 @@ Offline, local RAG system on VCS docs: ask anything about the EDA simulation too
 ## Setup
 
 ```powershell
-                                                                                # 0 ▸ Prerequisites Python 3.10+ · Git · Ollama
+# Prerequisites: Python 3.10+, Git, Ollama
 
-git clone https://github.com/Saisinare/Synopsys_VCS_RAG.git                     # 1 ▸ Get the code  clone
-cd Synopsys_VCS_RAG                                                             #                   enter folder
+# 1. Get the code
+git clone https://github.com/Saisinare/Synopsys_VCS_RAG.git
+cd Synopsys_VCS_RAG
 
-ollama pull qwen3.5:4b                                                          # 2 ▸ Local models  answer LLM
-ollama pull qwen3-embedding:0.6b                                                #                   embedder
+# 2. Local models
+ollama pull qwen3.5:4b
+ollama pull qwen3-embedding:0.6b
 
-python -m venv .venv                                                            # 3 ▸ Python env    virtualenv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt                   #                   dependencies
+# 3. Python env
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
-Copy-Item .env.example .env                                                     # 4 ▸ Configure     default: Verilator docs
-                                                                                #     VCS → licensed manuals in docs/, then in .env:
-                                                                                #           VCS_DOCS_DIR=./docs  TOOL_NAME=Synopsys VCS
+# 4. Configure (default: Verilator docs)
+Copy-Item .env.example .env
+# For VCS: put licensed manuals in docs/ and set
+# VCS_DOCS_DIR=./docs, TOOL_NAME=Synopsys VCS in .env
 
-.\.venv\Scripts\python.exe rag.py                                               # 5 ▸ Ask           interactive
-.\.venv\Scripts\python.exe rag.py --show-chunks "How do I dump FST waveforms?"  #                   one question + sources
+# 5. Ask
+.\.venv\Scripts\python.exe rag.py                                               # interactive
+.\.venv\Scripts\python.exe rag.py --show-chunks "How do I dump FST waveforms?"  # show sources
 ```
 
 ## Test results
