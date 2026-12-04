@@ -9,13 +9,29 @@ Offline, local RAG system on VCS docs: ask anything about the EDA simulation too
 ## Setup
 
 ```powershell
-# Prerequisites: Python 3.10+, Git, Ollama (https://ollama.com) running locally
-git clone https://github.com/Saisinare/Synopsys_VCS_RAG.git; cd Synopsys_VCS_RAG;   # get the code
-ollama pull qwen3.5:4b; ollama pull qwen3-embedding:0.6b;                            # answer model + embedding model
-python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -r requirements.txt; # isolated Python env + dependencies
-Copy-Item .env.example .env;                                                         # settings; default = bundled Verilator manual
-# For VCS: copy your licensed manuals into docs/, then set VCS_DOCS_DIR=./docs and TOOL_NAME=Synopsys VCS in .env
-.\.venv\Scripts\python.exe rag.py                                                    # ask questions (add --show-chunks "question" to see retrieved sources)
+# ── Prerequisites ─────────────────────────────────────────────────
+#    Python 3.10+  ·  Git  ·  Ollama (https://ollama.com) running
+
+# 1 ▸ Get the code
+git clone https://github.com/Saisinare/Synopsys_VCS_RAG.git
+cd Synopsys_VCS_RAG
+
+# 2 ▸ Pull the local models            answer LLM + embedder
+ollama pull qwen3.5:4b
+ollama pull qwen3-embedding:0.6b
+
+# 3 ▸ Python environment               isolated venv + dependencies
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# 4 ▸ Configure                        default: bundled Verilator manual
+Copy-Item .env.example .env
+#    Using Synopsys VCS? Put your licensed manuals in docs/ and set in .env:
+#    VCS_DOCS_DIR=./docs    TOOL_NAME=Synopsys VCS
+
+# 5 ▸ Ask
+.\.venv\Scripts\python.exe rag.py                                              # interactive
+.\.venv\Scripts\python.exe rag.py --show-chunks "How do I dump FST waveforms?"  # + show sources
 ```
 
 ## Test results
